@@ -12,9 +12,9 @@ export default function About() {
           {/* Driver card */}
           <Reveal className="lg:col-span-4">
             <div className="panel ticks overflow-hidden">
-              <div className="relative aspect-[4/5] bg-gradient-to-b from-carbon-800 to-carbon-950">
+              <div className="relative aspect-square bg-white">
                 {profile.photo ? (
-                  <Image src={profile.photo} alt={`Portrait of ${fullName}`} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover" />
+                  <Image src={profile.photo} alt={`Portrait of ${fullName}`} fill sizes="(min-width:1024px) 400px, 100vw" quality={95} className="object-cover object-top" />
                 ) : (
                   <div className="grid-bg-fine absolute inset-0 grid place-items-center">
                     <div className="flex flex-col items-center gap-3 text-silver">
