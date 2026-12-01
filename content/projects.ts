@@ -52,7 +52,7 @@ export const projects: Project[] = [
       "Combined RF (0.45) and XGBoost (0.55) in a weighted ensemble; evaluated on 17 external studies with split-conformal prediction intervals and bootstrap confidence intervals.",
       "Screened 300+ randomly sampled configurations with non-dominance sorting on predicted RE%, qmax and a synthesis complexity index (2–10); built a Streamlit decision-support app.",
     ],
-    tools: ["Python", "scikit-learn", "XGBoost", "Optuna", "Streamlit", "Conformal prediction"],
+    tools: ["Literature databases (Web of Science, Scopus)", "Python", "scikit-learn", "XGBoost", "Streamlit"],
     contribution:
       "First and corresponding author. Co-authored with Amina Yassmine Nadane, Asmae Khaldoun and Nadia Arrousse at Al Akhawayn University.",
     results: [
@@ -79,7 +79,7 @@ export const projects: Project[] = [
     slug: "sales-drivers-analysis",
     title: "Sales Drivers Analysis",
     category: "Data Analysis & Optimization",
-    date: "[Add date]",
+    date: "Jun 2026",
     summary:
       "An OLS regression model identifying the drivers of annual sales across 400 Dutch men's fashion stores, evaluated with RMSE, MAE and MAPE.",
     metrics: [
@@ -93,15 +93,16 @@ export const projects: Project[] = [
       "Found hours worked per worker to be the only significant predictor (p < 0.001).",
       "Evaluated the model with RMSE, MAE and MAPE.",
     ],
-    cover: { alt: "Sales drivers analysis", caption: "[Add a chart from the notebook]" },
+    cover: { src: "/images/projects/sales/correlation-heatmap.png", alt: "Correlation heatmap of store sales variables", caption: "Correlation matrix of the store variables — hours worked per worker correlate most with sales (0.55)", fit: "contain" },
+    gallery: [{ src: "/images/projects/sales/correlation-heatmap.png", alt: "Correlation heatmap of store sales variables", caption: "Correlation matrix of the store variables", fit: "contain" }],
     links: [{ label: "GitHub repository", href: "https://github.com/TSC-tA/sales-drivers-analysis" }],
     featured: true,
   },
   {
     slug: "internship-experience-statistics",
     title: "Internship Experience Statistics",
-    category: "Data Analysis & Optimization",
-    date: "[Add date]",
+    category: "Research",
+    date: "Sep 2026",
     summary:
       "Descriptive statistics on survey data from 266 vocational students about internship quality and perceived employability — preparation for a survey of AUI students' internships.",
     metrics: [
@@ -115,14 +116,18 @@ export const projects: Project[] = [
       "Analysed survey data from 266 vocational students on internship quality and perceived employability.",
       "Used quartiles, skewness and the IQR rule to show a median score of 4.07/5 and detect 16 low-scoring outliers.",
     ],
-    cover: { alt: "Internship experience statistics", caption: "[Add a chart from the notebook]" },
+    cover: { src: "/images/projects/internship/score-histogram.png", alt: "Histogram of internship experience scores", fit: "contain" },
+    gallery: [
+      { src: "/images/projects/internship/score-histogram.png", alt: "Histogram of internship experience scores", caption: "Internship experience score of all 266 students (1–5)", fit: "contain" },
+      { src: "/images/projects/internship/score-boxplot.png", alt: "Box plot of average scores with outliers", caption: "Box plot — median 4.07, low-scoring outliers below the lower whisker", fit: "contain" },
+    ],
     links: [{ label: "GitHub repository", href: "https://github.com/TSC-tA/internship-experience-statistics" }],
   },
   {
     slug: "expense-tracker",
     title: "Monthly Expense Tracker for AUI Students",
     category: "Personal",
-    date: "[Add date]",
+    date: "Nov 2025 – Jun 2026",
     summary:
       "A responsive web app to track monthly expenses across six categories, with a doughnut-chart breakdown and browsing of past months.",
     metrics: [
@@ -135,7 +140,8 @@ export const projects: Project[] = [
       "Built a responsive web app to track monthly expenses across 6 categories with a doughnut-chart breakdown.",
       "Saved data in the browser with localStorage and added a month and year selector to browse past periods.",
     ],
-    cover: { alt: "Expense tracker", caption: "[Add a screenshot of the app]" },
+    cover: { src: "/images/projects/expense/expense-tracker.jpg", alt: "Screenshot of the Monthly Expense Tracker with a doughnut chart", fit: "contain" },
+    gallery: [{ src: "/images/projects/expense/expense-tracker.jpg", alt: "Screenshot of the Monthly Expense Tracker", caption: "The app with a few demo entries", fit: "contain" }],
     links: [{ label: "GitHub repository", href: "https://github.com/TSC-tA/Expense_Tracker" }],
   },
 ];

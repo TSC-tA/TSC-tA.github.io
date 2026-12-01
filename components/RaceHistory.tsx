@@ -39,7 +39,7 @@ export default function RaceHistory() {
                     aria-pressed={filter === t}
                     className={cx(
                       "flex w-full items-center justify-between gap-4 border px-3 py-2.5 text-left font-mono text-[11px] uppercase tracking-wider transition",
-                      filter === t ? "border-white/40 bg-white/5 text-paper" : "border-white/10 text-silver hover:text-paper",
+                      filter === t ? "border-ink/40 bg-ink/5 text-paper" : "border-ink/10 text-silver hover:text-paper",
                     )}
                   >
                     <span className="flex items-center gap-2 whitespace-nowrap">
@@ -57,7 +57,7 @@ export default function RaceHistory() {
 
       {/* Calendar */}
       <ol className="relative min-w-0 lg:col-span-9">
-        <span className="absolute bottom-0 left-[27px] top-0 w-px bg-white/10 sm:left-[39px]" aria-hidden />
+        <span className="absolute bottom-0 left-[27px] top-0 w-px bg-ink/10 sm:left-[39px]" aria-hidden />
         {list.map((e, i) => {
           const isOpen = open === e.id;
           const round = experiences.length - experiences.indexOf(e);
@@ -67,7 +67,7 @@ export default function RaceHistory() {
                 <span className="bg-carbon-900 py-1 font-mono text-[10px] uppercase tracking-wider text-silver">Rnd</span>
                 <span className="bg-carbon-900 font-display text-2xl font-bold leading-none sm:text-3xl">{String(round).padStart(2, "0")}</span>
               </div>
-              <article className={cx("border transition", isOpen ? "border-white/25 bg-carbon-850" : "border-white/10 bg-carbon-900 hover:border-white/20")}>
+              <article className={cx("border transition", isOpen ? "border-ink/25 bg-carbon-850" : "border-ink/10 bg-carbon-900 hover:border-ink/20")}>
                 <button
                   onClick={() => setOpen(isOpen ? null : e.id)}
                   aria-expanded={isOpen}
@@ -89,7 +89,7 @@ export default function RaceHistory() {
                   </span>
                   <ChevronDown size={18} className={cx("mt-1 shrink-0 text-silver transition-transform", isOpen && "rotate-180 text-racing")} />
                 </button>
-                <div id={`exp-${e.id}`} hidden={!isOpen} className="border-t border-white/10 p-5">
+                <div id={`exp-${e.id}`} hidden={!isOpen} className="border-t border-ink/10 p-5">
                   <div className={cx("grid gap-6", e.achievements.length ? "md:grid-cols-3" : "md:grid-cols-2")}>
                     <div>
                       <h4 className="label mb-3 flex items-center gap-2 text-paper"><ListChecks size={13} className="text-racing" /> Responsibilities</h4>

@@ -5,8 +5,7 @@ export const sections = [
   { id: "history", code: "03", label: "Race History", short: "Experience" },
   { id: "telemetry", code: "04", label: "Technical Telemetry", short: "Skills" },
   { id: "record", code: "05", label: "Career Record", short: "Education" },
-  { id: "behind-the-grid", code: "06", label: "Behind the Grid", short: "Logistics" },
-  { id: "radio", code: "07", label: "Team Radio", short: "Contact" },
+  { id: "radio", code: "06", label: "Team Radio", short: "Contact" },
 ] as const;
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");

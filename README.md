@@ -1,6 +1,6 @@
 # F1 × Logistics Engineering Portfolio
 
-Next.js 15 (App Router) · React 19 · Tailwind CSS 3 · Lucide icons · d3-geo (build-time world map).
+Next.js 15 (App Router) · React 19 · Tailwind CSS 3 · Lucide icons · static export for GitHub Pages.
 
 ## Run
 ```bash
@@ -13,12 +13,11 @@ Deploy: push to GitHub and import into Vercel (zero config), or any Node host.
 ## Edit your content — no component changes needed
 | What | File |
 |---|---|
-| Name, intro, status panel, contact links, about, journey timeline | `content/profile.ts` |
+| Name, intro, thematic area, degree progress (semesters), contact links, about, journey | `content/profile.ts` |
 | Projects (cards + auto-generated `/projects/<slug>` pages) | `content/projects.ts` |
 | Internships, volunteering, associations, competitions… | `content/experience.ts` |
 | Skills (levels 1–5 or `null`, never auto-filled) | `content/skills.ts` |
 | Degrees, certifications, courses, awards | `content/records.ts` |
-| Behind the Grid: calendar, factory base, personal note | `content/logistics.ts` |
 
 - **CV:** replace `public/cv/cv.pdf` (keep the name).
 - **Photo:** add `public/images/profile.jpg`, set `photo: "/images/profile.jpg"` in `profile.ts`.

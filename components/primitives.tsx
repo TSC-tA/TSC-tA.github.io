@@ -22,7 +22,7 @@ export function SectionHeader({
       <div className="md:col-span-7">
         <div className={cx("mb-4 flex items-center gap-3 font-mono text-[11px] uppercase tracking-telemetry", light ? "text-carbon-700" : "text-silver")}>
           <span className="bg-racing px-1.5 py-0.5 text-white">{code}</span>
-          <span className={cx("h-px w-10", light ? "bg-carbon-900/30" : "bg-white/25")} />
+          <span className={cx("h-px w-10", light ? "bg-carbon-900/30" : "bg-ink/25")} />
           {eyebrow}
         </div>
         <h2 className={cx("font-display text-4xl font-bold uppercase leading-[0.92] tracking-tight sm:text-5xl lg:text-6xl", light ? "text-carbon-900" : "text-paper")}>
@@ -65,7 +65,7 @@ export function MediaFrame({ media, className, priority, sizes = "(min-width: 10
     <figure
       className={cx(
         "relative grid place-items-center overflow-hidden border",
-        light ? "paper-grid border-carbon-900/15 text-carbon-700" : "grid-bg-fine border-white/10 bg-navy-900/60 text-silver",
+        light ? "paper-grid border-carbon-900/15 text-carbon-700" : "grid-bg-fine border-ink/10 bg-carbon-800/70 text-silver",
         className,
       )}
       aria-label={media?.alt ?? "Image placeholder"}
@@ -88,7 +88,7 @@ export function DocLink({ label, href, meta }: { label: string; href: string; me
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-center justify-between gap-4 border border-white/10 px-4 py-3 transition hover:border-racing"
+      className="group flex items-center justify-between gap-4 border border-ink/10 px-4 py-3 transition hover:border-racing"
     >
       <span className="flex items-center gap-3">
         <FileText size={16} className="text-racing" />

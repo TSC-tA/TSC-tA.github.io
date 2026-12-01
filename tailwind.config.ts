@@ -5,12 +5,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        carbon: { 950: "#08090b", 900: "#0d0f12", 850: "#121418", 800: "#171a1f", 700: "#22262d", 600: "#2e333b" },
-        racing: { DEFAULT: "#e10600", 600: "#c40500", 400: "#ff3b30" },
-        paper: { DEFAULT: "#f2f1ec", 200: "#e4e2db", 300: "#cfccc3" },
-        silver: { DEFAULT: "#a7adb5", 300: "#c9ced4", 600: "#6b727c" },
-        navy: { 950: "#060b16", 900: "#0a1224", 800: "#101b33" },
-        signal: { green: "#22c55e", amber: "#f5b301", purple: "#a855f7" },
+        // Warm light theme. Names kept from the original design system:
+        // "carbon" = backgrounds (sand → cream), "paper" = primary text, "silver" = secondary text.
+        carbon: { 950: "#efe6d8", 900: "#f8f3ea", 850: "#fdfaf4", 800: "#f1e9dc", 700: "#e3d7c5", 600: "#d2c3ad" },
+        ink: { DEFAULT: "#2b211c" },
+        racing: { DEFAULT: "#d4210f", 600: "#b31b0b", 400: "#e8432f" },
+        paper: { DEFAULT: "#2b211c", 200: "#3d312a", 300: "#4f423a" },
+        silver: { DEFAULT: "#7c6c5f", 300: "#54473e", 600: "#a69585" },
+        signal: { green: "#1f8a4c", amber: "#b26a00", purple: "#8e44ad" },
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],

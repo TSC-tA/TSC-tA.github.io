@@ -56,23 +56,23 @@ export default function TeamRadio() {
     setStatus("sent");
   }
 
-  const field = "w-full border border-white/15 bg-carbon-950 px-3 py-3 text-sm text-paper placeholder:text-silver-600 focus:border-racing focus:outline-none";
+  const field = "w-full border border-ink/15 bg-carbon-950 px-3 py-3 text-sm text-paper placeholder:text-silver-600 focus:border-racing focus:outline-none";
 
   return (
     <div className="grid gap-6 lg:grid-cols-12">
       {/* Channels */}
       <div className="flex flex-col gap-6 lg:col-span-5">
         <div className="panel ticks">
-          <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
+          <div className="flex items-center justify-between border-b border-ink/10 px-5 py-3">
             <span className="flex items-center gap-2 label text-paper"><Radio size={14} className="text-racing" /> Open channels</span>
             <span className="flex items-center gap-2 font-mono text-[10px] uppercase text-signal-green">
               <span className="h-1.5 w-1.5 animate-blink rounded-full bg-signal-green" /> Receiving
             </span>
           </div>
-          <ul className="divide-y divide-white/5">
+          <ul className="divide-y divide-ink/5">
             {channels.map(({ icon: Icon, label, value, href }) => (
               <li key={label} className="flex items-center gap-4 px-5 py-4">
-                <span className="grid h-9 w-9 shrink-0 place-items-center border border-white/15"><Icon size={16} /></span>
+                <span className="grid h-9 w-9 shrink-0 place-items-center border border-ink/15"><Icon size={16} /></span>
                 <span className="min-w-0 flex-1">
                   <span className="label block text-[10px]">{label}</span>
                   {href ? (
@@ -103,7 +103,7 @@ export default function TeamRadio() {
           </ul>
         </div>
 
-        <a href={profile.cvUrl} download className="group flex items-center justify-between border border-white/15 p-5 transition hover:border-racing hover:bg-racing/5">
+        <a href={profile.cvUrl} download className="group flex items-center justify-between border border-ink/15 p-5 transition hover:border-racing hover:bg-racing/5">
           <span>
             <span className="label block text-[10px]">Technical dossier</span>
             <span className="font-display text-2xl font-bold uppercase">Download CV</span>
@@ -120,7 +120,7 @@ export default function TeamRadio() {
       </div>
 
       {/* Form */}
-      <form onSubmit={onSubmit} noValidate className="border border-white/10 bg-carbon-850/60 p-5 sm:p-8 lg:col-span-7">
+      <form onSubmit={onSubmit} noValidate className="border border-ink/10 bg-carbon-850/60 p-5 sm:p-8 lg:col-span-7">
         <div className="mb-6 flex items-center justify-between">
           <span className="label text-paper">Transmit message</span>
           <span className="font-mono text-[10px] text-silver">CH 07 · {ENDPOINT ? "DIRECT" : "VIA MAIL CLIENT"}</span>

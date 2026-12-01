@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { User, Target, GraduationCap, Sparkles, Crosshair } from "lucide-react";
+import { User, Target, GraduationCap, Sparkles, Crosshair, Truck } from "lucide-react";
 import { profile, fullName } from "@/content/profile";
 import { SectionHeader } from "./primitives";
 import { Reveal } from "./ui";
@@ -7,7 +7,7 @@ import { Reveal } from "./ui";
 export default function About() {
   const a = profile.about;
   return (
-    <section id="driver" className="relative border-t border-white/10 py-24 md:py-32">
+    <section id="driver" className="relative border-t border-ink/10 py-24 md:py-32">
       <div className="container-x">
         <SectionHeader code="01" eyebrow="Driver profile" title={<>The person<br />behind the wheel</>} intro="Background, interests and where I am heading next." />
 
@@ -17,7 +17,7 @@ export default function About() {
             <div className="panel ticks overflow-hidden">
               <div className="relative aspect-[4/5] bg-gradient-to-b from-carbon-800 to-carbon-950">
                 {profile.photo ? (
-                  <Image src={profile.photo} alt={`Portrait of ${fullName}`} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover grayscale-[20%]" />
+                  <Image src={profile.photo} alt={`Portrait of ${fullName}`} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover" />
                 ) : (
                   <div className="grid-bg-fine absolute inset-0 grid place-items-center">
                     <div className="flex flex-col items-center gap-3 text-silver">
@@ -26,7 +26,7 @@ export default function About() {
                     </div>
                   </div>
                 )}
-                <span className="absolute left-4 top-4 font-display text-7xl font-extrabold italic leading-none text-white/10">{profile.number}</span>
+                <span className="absolute left-4 top-4 font-display text-7xl font-extrabold italic leading-none text-ink/10">{profile.number}</span>
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-carbon-950 to-transparent p-5 pt-16">
                   <div className="font-display text-3xl font-bold uppercase leading-none">{profile.firstName}</div>
                   <div className="font-display text-3xl font-bold uppercase leading-none text-racing">{profile.lastName}</div>
@@ -35,7 +35,7 @@ export default function About() {
               <div className="kerb h-1.5" aria-hidden />
               <dl className="grid grid-cols-2">
                 {a.facts.map((f, i) => (
-                  <div key={f.label} className={`border-white/10 p-4 ${i % 2 === 0 ? "border-r" : ""} ${i < 2 ? "border-b" : ""}`}>
+                  <div key={f.label} className={`border-ink/10 p-4 ${i % 2 === 0 ? "border-r" : ""} ${i < 2 ? "border-b" : ""}`}>
                     <dt className="label text-[10px]">{f.label}</dt>
                     <dd className="mt-1 text-sm text-paper">{f.value}</dd>
                   </div>
@@ -53,7 +53,17 @@ export default function About() {
               ))}
             </Reveal>
 
-            <div className="grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2">
+            <Reveal className="relative overflow-hidden border border-racing/30 bg-carbon-850 p-6">
+              <div className="absolute inset-y-0 left-0 w-1 bg-racing" aria-hidden />
+              <div className="mb-2 flex flex-wrap items-center gap-3">
+                <Truck size={16} className="text-racing" />
+                <span className="label text-racing">Thematic area</span>
+              </div>
+              <h3 className="font-display text-3xl font-bold uppercase leading-none">{profile.thematicArea}</h3>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-silver-300">{profile.thematicText}</p>
+            </Reveal>
+
+            <div className="grid gap-px border border-ink/10 bg-ink/10 sm:grid-cols-2">
               {[
                 { icon: GraduationCap, title: "Academic background", body: <p>{a.academic}</p> },
                 { icon: Target, title: "Career objectives", body: <p>{a.objectives}</p> },
@@ -99,7 +109,7 @@ export default function About() {
             <span className="label hidden sm:block">Junior categories → Formula 1</span>
           </Reveal>
           <ol className="relative grid gap-8 md:grid-cols-5 md:gap-4">
-            <div className="absolute left-[7px] top-2 h-full w-px bg-white/15 md:left-0 md:top-[7px] md:h-px md:w-full" aria-hidden />
+            <div className="absolute left-[7px] top-2 h-full w-px bg-ink/15 md:left-0 md:top-[7px] md:h-px md:w-full" aria-hidden />
             {profile.journey.map((j, i) => {
               const last = i === profile.journey.length - 1;
               return (

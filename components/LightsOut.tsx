@@ -21,7 +21,7 @@ export default function LightsOut() {
       aria-hidden
     >
       <div className="flex flex-col items-center gap-6">
-        <div className="flex gap-3 border border-white/10 bg-black/60 p-3 sm:gap-4 sm:p-4">
+        <div className="flex gap-3 border border-ink/10 bg-black/60 p-3 sm:gap-4 sm:p-4">
           {Array.from({ length: 5 }).map((_, i) => (
             <span key={i} className="lamp block h-9 w-9 rounded-full sm:h-12 sm:w-12" />
           ))}

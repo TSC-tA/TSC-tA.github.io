@@ -49,7 +49,7 @@ export default function Navbar() {
     <header
       className={cx(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
-        scrolled || !isHome ? "border-b border-white/10 bg-carbon-950/85 backdrop-blur-md" : "bg-transparent",
+        scrolled || !isHome ? "border-b border-ink/10 bg-carbon-950/85 backdrop-blur-md" : "bg-transparent",
       )}
     >
       <div className="container-x flex h-16 items-center justify-between gap-4">
@@ -81,15 +81,15 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <div className="hidden items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-silver md:flex xl:hidden 2xl:flex" aria-hidden>
-            <span className="text-racing">LAP</span>
-            <span className="tabular-nums text-paper">{String(isHome ? idx + 1 : 3).padStart(2, "0")}/{String(sections.length).padStart(2, "0")}</span>
+          <div className="hidden items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-silver md:flex xl:hidden 2xl:flex" title="Current semester" aria-hidden>
+            <span className="text-racing">SEM</span>
+            <span className="tabular-nums text-paper">{String(profile.degree.currentSemester).padStart(2, "0")}/{String(profile.degree.totalSemesters).padStart(2, "0")}</span>
           </div>
-          <a href={profile.cvUrl} download className="hidden border border-white/20 px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-paper transition hover:border-racing hover:text-white sm:inline-flex sm:items-center sm:gap-2">
+          <a href={profile.cvUrl} download className="hidden border border-ink/20 px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-paper transition hover:border-racing hover:text-racing sm:inline-flex sm:items-center sm:gap-2">
             <Download size={14} /> CV
           </a>
           <button
-            className="grid h-10 w-10 place-items-center border border-white/20 lg:hidden"
+            className="grid h-10 w-10 place-items-center border border-ink/20 lg:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -108,7 +108,7 @@ export default function Navbar() {
       {open && (
         <div id="mobile-menu" className="fixed inset-0 top-16 z-40 overflow-y-auto bg-carbon-950/98 backdrop-blur lg:hidden">
           <nav aria-label="Mobile" className="container-x py-6">
-            <ul className="divide-y divide-white/10 border-y border-white/10">
+            <ul className="divide-y divide-ink/10 border-y border-ink/10">
               {sections.map((s) => (
                 <li key={s.id}>
                   <a

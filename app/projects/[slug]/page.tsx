@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 function Block({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
   return (
-    <section className="border-t border-white/10 py-8">
+    <section className="border-t border-ink/10 py-8">
       <h2 className="mb-4 flex items-baseline gap-3 font-display text-2xl font-bold uppercase">
         <span className="font-mono text-sm text-racing">{n}</span>
         {title}
@@ -58,7 +58,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   return (
     <article className="pb-24 pt-16">
       {/* Title block */}
-      <header className="relative border-b border-white/10 bg-carbon-950">
+      <header className="relative border-b border-ink/10 bg-carbon-950">
         <div className="grid-bg absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden />
         <div className="container-x relative py-12 md:py-16">
           <Link href="/#garage" className="mb-8 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-silver hover:text-paper">
@@ -75,7 +75,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           {p.authors && <p className="mt-4 max-w-3xl text-sm text-paper/85">{p.authors}</p>}
           {p.context && <p className="mt-1 max-w-3xl font-mono text-[11px] uppercase tracking-wider text-silver">{p.context}</p>}
           {p.metrics?.length ? (
-            <dl className="mt-8 grid max-w-4xl grid-cols-2 gap-px border border-white/10 bg-white/10 md:grid-cols-4">
+            <dl className="mt-8 grid max-w-4xl grid-cols-2 gap-px border border-ink/10 bg-ink/10 md:grid-cols-4">
               {p.metrics.map((m) => (
                 <div key={m.label} className="bg-carbon-950 px-4 py-3">
                   <dt className="font-mono text-[10px] uppercase tracking-wider text-silver">{m.label}</dt>
@@ -132,8 +132,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <aside className="lg:col-span-4">
           <div className="space-y-6 lg:sticky lg:top-24">
             <div className="panel ticks">
-              <div className="border-b border-white/10 px-5 py-3 label text-paper">Spec sheet</div>
-              <dl className="divide-y divide-white/5 text-sm">
+              <div className="border-b border-ink/10 px-5 py-3 label text-paper">Spec sheet</div>
+              <dl className="divide-y divide-ink/5 text-sm">
                 {[
                   [Calendar, "Date", p.date],
                   [Clock, "Duration", p.duration],
@@ -148,7 +148,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                   );
                 })}
               </dl>
-              <div className="border-t border-white/10 px-5 py-4">
+              <div className="border-t border-ink/10 px-5 py-4">
                 <div className="label mb-3 text-[10px]">Tools & software</div>
                 <ul className="flex flex-wrap gap-1.5">
                   {p.tools.map((t) => <li key={t} className="chip">{t}</li>)}
@@ -166,7 +166,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <div className="label mb-3">External links</div>
                 <div className="space-y-2">
                   {p.links.map((l) => (
-                    <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between border border-white/10 px-4 py-3 text-sm transition hover:border-racing">
+                    <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between border border-ink/10 px-4 py-3 text-sm transition hover:border-racing">
                       {l.label} <ExternalLink size={14} className="text-racing" />
                     </a>
                   ))}
@@ -177,7 +177,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </aside>
       </div>
 
-      <nav aria-label="More projects" className="container-x mt-16 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2">
+      <nav aria-label="More projects" className="container-x mt-16 grid gap-px border border-ink/10 bg-ink/10 sm:grid-cols-2">
         {[
           { p: prev, dir: "Previous", Icon: ArrowLeft },
           { p: next, dir: "Next", Icon: ArrowRight },
