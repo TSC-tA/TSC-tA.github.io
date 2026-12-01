@@ -1,13 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Saira_Condensed, Inter, JetBrains_Mono } from "next/font/google";
+import { Michroma, Titillium_Web, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { profile, fullName } from "@/content/profile";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LightsOut from "@/components/LightsOut";
 
-const display = Saira_Condensed({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-display", display: "swap" });
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+// Automotive typography: Michroma (wide, badge-like) for the name and section titles,
+// Titillium Web (motorsport broadcast feel) for headings and body text.
+const badge = Michroma({ subsets: ["latin"], weight: "400", variable: "--font-badge", display: "swap" });
+const display = Titillium_Web({ subsets: ["latin"], weight: ["600", "700", "900"], variable: "--font-display", display: "swap" });
+const sans = Titillium_Web({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-sans", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 
 const description = `${fullName} — ${profile.headline}. Portfolio of engineering, logistics and supply chain projects, research, internships and experience.`;
@@ -37,7 +40,7 @@ const personLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${badge.variable} ${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

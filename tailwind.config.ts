@@ -15,6 +15,7 @@ const config: Config = {
         signal: { green: "#1f8a4c", amber: "#b26a00", purple: "#8e44ad" },
       },
       fontFamily: {
+        badge: ["var(--font-badge)", "system-ui", "sans-serif"],
         display: ["var(--font-display)", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],

@@ -59,7 +59,7 @@ export default function About() {
                 <Truck size={16} className="text-racing" />
                 <span className="label text-racing">Thematic area</span>
               </div>
-              <h3 className="font-display text-3xl font-bold uppercase leading-none">{profile.thematicArea}</h3>
+              <h3 className="font-badge text-xl uppercase leading-tight sm:text-2xl">{profile.thematicArea}</h3>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-silver-300">{profile.thematicText}</p>
             </Reveal>
 

@@ -61,9 +61,9 @@ export default function Hero() {
             <span className="h-px w-12 bg-racing" />
             <span className="label text-paper">{profile.location}</span>
           </div>
-          <h1 className="font-display font-extrabold uppercase leading-[0.84] tracking-tight">
-            <span className="block text-[clamp(3.5rem,11vw,9.5rem)]">{profile.firstName}</span>
-            <span className="block text-[clamp(3.5rem,11vw,9.5rem)] italic text-transparent [-webkit-text-stroke:1.5px_#2b211c]">
+          <h1 className="font-badge uppercase leading-[1.02]">
+            <span className="block text-[clamp(2.1rem,7.4vw,5.6rem)]">{profile.firstName}</span>
+            <span className="block text-[clamp(2.1rem,7.4vw,5.6rem)] italic text-transparent [-webkit-text-stroke:1.5px_#2b211c]">
               {profile.lastName}
               <span className="not-italic text-racing [-webkit-text-stroke:0]">.</span>
             </span>

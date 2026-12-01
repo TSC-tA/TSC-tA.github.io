@@ -57,7 +57,7 @@ export default function Navbar() {
           <span className="grid h-8 w-11 place-items-center bg-racing font-display text-base font-bold italic tracking-wide text-white [clip-path:polygon(12%_0,100%_0,88%_100%,0_100%)]">
             {profile.number}
           </span>
-          <span className="font-display text-lg font-bold uppercase tracking-[0.14em]">{profile.code}</span>
+          <span className="font-badge text-base uppercase tracking-[0.12em]">{profile.code}</span>
         </a>
 
         <nav aria-label="Primary" className="hidden lg:block">

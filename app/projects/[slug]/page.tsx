@@ -70,7 +70,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <span className="text-racing">{p.category}</span>
             {p.placeholder && <PlaceholderBadge />}
           </div>
-          <h1 className="max-w-4xl font-display text-4xl font-extrabold uppercase leading-[0.95] sm:text-6xl">{p.title}</h1>
+          <h1 className="max-w-5xl font-badge text-2xl uppercase leading-[1.15] sm:text-4xl">{p.title}</h1>
           <p className="mt-5 max-w-3xl text-lg text-silver-300">{p.summary}</p>
           {p.authors && <p className="mt-4 max-w-3xl text-sm text-paper/85">{p.authors}</p>}
           {p.context && <p className="mt-1 max-w-3xl font-mono text-[11px] uppercase tracking-wider text-silver">{p.context}</p>}
