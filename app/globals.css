@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0d0f12;
+  --line: rgba(201, 206, 212, 0.1);
+  --line-strong: rgba(201, 206, 212, 0.2);
+  --red: #e10600;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  background: var(--bg);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+body {
+  @apply bg-carbon-900 font-sans text-paper antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--red); color: #fff; }
+
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10; }
+
+  .label { @apply font-mono text-[11px] uppercase tracking-telemetry text-silver; }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .grid-bg-fine {
+    background-image:
+      linear-gradient(rgba(201,206,212,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,206,212,.05) 1px, transparent 1px);
+    background-size: 12px 12px;
+  }
+  .paper-grid {
+    background-color: #f2f1ec;
+    background-image:
+      linear-gradient(rgba(13,15,18,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(13,15,18,.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .panel { @apply border border-white/10 bg-carbon-850/80 backdrop-blur-sm; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 font-display text-sm font-semibold uppercase tracking-[0.12em] transition-all duration-200;
+  }
+  .btn-primary { @apply btn bg-racing text-white hover:bg-racing-600; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); }
+  .btn-ghost { @apply btn border border-white/25 text-paper hover:border-paper hover:bg-white/5; }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 border border-white/15 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-silver-300;
+  }
+
+  /* corner ticks like a technical drawing frame */
+  .ticks { position: relative; }
+  .ticks::before, .ticks::after {
+    content: ""; position: absolute; width: 10px; height: 10px; pointer-events: none;
+    border-color: var(--red);
+  }
+  .ticks::before { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
+  .ticks::after { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
+
+  .kerb {
+    background: repeating-linear-gradient(90deg, var(--red) 0 14px, #f2f1ec 14px 28px);
+  }
+  .chequer {
+    background-image:
+      linear-gradient(45deg, #f2f1ec 25%, transparent 25%),
+      linear-gradient(-45deg, #f2f1ec 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #f2f1ec 75%),
+      linear-gradient(-45deg, transparent 75%, #f2f1ec 75%);
+    background-size: 8px 8px;
+    background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+  }
+}
+
+/* Reveal-on-scroll — only hidden when JS is available */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* Lights-out intro: pure CSS, auto-dismisses even without JS */
+.lights-out { animation: lo-hide .45s ease 2.05s forwards; }
+.lo-seen .lights-out { display: none; }
+.lights-out .lamp { animation: lo-on .01s linear forwards, lo-off .01s linear 1.55s forwards; background: #1b1d21; }
+.lights-out .lamp:nth-child(1) { animation-delay: .25s, 1.55s; }
+.lights-out .lamp:nth-child(2) { animation-delay: .45s, 1.55s; }
+.lights-out .lamp:nth-child(3) { animation-delay: .65s, 1.55s; }
+.lights-out .lamp:nth-child(4) { animation-delay: .85s, 1.55s; }
+.lights-out .lamp:nth-child(5) { animation-delay: 1.05s, 1.55s; }
+@keyframes lo-on { to { background: var(--red); box-shadow: 0 0 24px 4px rgba(225,6,0,.55); } }
+@keyframes lo-off { to { background: #1b1d21; box-shadow: none; } }
+@keyframes lo-hide { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+@media (prefers-reduced-motion: reduce) { .lights-out { display: none; } }
+
+/* Hero circuit */
+.track-car { offset-rotate: auto; animation: lap 14s linear infinite; }
+@keyframes lap { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.draw-in { stroke-dasharray: 100; stroke-dashoffset: 100; animation: dash 2.6s cubic-bezier(.6,0,.2,1) .3s forwards; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+@keyframes dash { to { stroke-dashoffset: 0; } }
