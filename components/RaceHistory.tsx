@@ -14,6 +14,7 @@ const flag: Record<ExperienceType, string> = {
   "Student Association": "bg-sky-400",
   Leadership: "bg-signal-amber",
   Exchange: "bg-signal-purple",
+  Conference: "bg-racing chequer",
   Competition: "chequer bg-carbon-900",
 };
 
@@ -111,7 +112,7 @@ export default function RaceHistory() {
                     </div>}
                   </div>
                   {(e.media?.length || e.documents?.length) ? (
-                    <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                    <div className="mt-6 grid items-start gap-3 sm:grid-cols-2">
                       {e.media?.map((m, k) => <MediaFrame key={k} media={m} className="aspect-video" />)}
                       {e.documents?.map((d) => <DocLink key={d.href + d.label} {...d} />)}
                     </div>

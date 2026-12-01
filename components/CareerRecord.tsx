@@ -7,7 +7,7 @@ import type { RecordEntry, RecordKind } from "@/content/types";
 import { cx } from "@/lib/site";
 import { MediaFrame, PlaceholderBadge } from "./primitives";
 
-const allKinds: RecordKind[] = ["Publication", "Certification", "Course", "Workshop", "Award", "Competition"];
+const allKinds: RecordKind[] = ["Conference", "Publication", "Certification", "Course", "Workshop", "Award", "Competition"];
 const kinds = allKinds.filter((k) => records.some((r) => r.kind === k));
 
 export default function CareerRecord() {

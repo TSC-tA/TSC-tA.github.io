@@ -70,6 +70,7 @@ export type ExperienceType =
   | "Student Association"
   | "Leadership"
   | "Exchange"
+  | "Conference"
   | "Competition";
 
 export type Experience = {
@@ -101,7 +102,7 @@ export type SkillGroup = {
   skills: Skill[];
 };
 
-export type RecordKind = "Degree" | "Publication" | "Certification" | "Course" | "Workshop" | "Award" | "Competition";
+export type RecordKind = "Degree" | "Conference" | "Publication" | "Certification" | "Course" | "Workshop" | "Award" | "Competition";
 
 export type RecordEntry = {
   id: string;

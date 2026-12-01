@@ -17,7 +17,7 @@ export const skillGroups: SkillGroup[] = [
     description: "Structured, evidence-based and honest about limitations.",
     skills: [
       { name: "Literature review & data collection", level: null },
-      { name: "Scientific writing (INERG 2026 paper)", level: null },
+      { name: "Scientific writing (INERG’26 paper)", level: null },
       { name: "Validation & critical analysis of results", level: null },
       { name: "Benchmarking", level: null },
     ],
@@ -64,6 +64,7 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: "Explaining technical concepts", level: null },
       { name: "Grading & giving feedback", level: null },
+      { name: "Public speaking", level: null, note: "INERG’26 oral" },
     ],
   },
   {

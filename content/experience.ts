@@ -7,6 +7,23 @@ import type { Experience } from "./types";
  */
 export const experiences: Experience[] = [
   {
+    id: "inerg26",
+    organization: "INERG'26 — International Network of Energy Transition & Renewable Generation (IET Conference)",
+    role: "Oral Presenter",
+    type: "Conference",
+    location: "Al Akhawayn University, Ifrane",
+    start: "Nov 23",
+    end: "Nov 24, 2026",
+    responsibilities: [
+      "Presented the paper “Machine Learning Framework for Selecting High-Performance Biosynthesized Nanoparticles in Wastewater Treatment” (ID_195) in an oral session.",
+      "Co-authored with Amina Yassmine Nadane, Asmae Khaldoun and Nadia Arrousse.",
+    ],
+    skills: ["Public speaking", "Scientific communication", "Research"],
+    achievements: [],
+    media: [{ src: "/images/certs/inerg26-certificate.jpg", alt: "INERG'26 certificate of participation", fit: "contain" }],
+    documents: [{ label: "Certificate of participation — INERG'26", href: "/docs/inerg26-certificate-of-participation.pdf", meta: "PDF" }, { label: "Full paper (PDF)", href: "/docs/saroukh-inerg26-ml-nanoparticles.pdf", meta: "PDF" }],
+  },
+  {
     id: "ta-physics",
     organization: "Al Akhawayn University",
     role: "Teaching Assistant — Physics 1 & 2",

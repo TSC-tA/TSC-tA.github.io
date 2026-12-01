@@ -25,9 +25,9 @@ export const projects: Project[] = [
     slug: "ml-nanoparticle-selection",
     title: "Machine Learning Framework for Selecting Biosynthesized Nanoparticles in Wastewater Treatment",
     category: "Research",
-    date: "2026",
+    date: "Nov 2026",
     authors: "Chaima Saroukh (first & corresponding author), Amina Yassmine Nadane, Asmae Khaldoun, Nadia Arrousse — Al Akhawayn University in Ifrane",
-    context: "INERG 2026 conference paper · Developed as part of the AFRETEC Network (Carnegie Mellon University Africa, supported by the Mastercard Foundation)",
+    context: "Presented orally at INERG'26 (IET Conference), 23–24 Nov 2026, Al Akhawayn University · Developed as part of the AFRETEC Network (Carnegie Mellon University Africa, supported by the Mastercard Foundation)",
     summary:
       "Can published experiments alone narrow the months-long search for the right nanoparticle adsorbent? A literature-mined database and a Random Forest–XGBoost ensemble that predicts removal efficiency of iron-oxide nanoparticles, validated on 17 external studies.",
     metrics: [
@@ -56,6 +56,7 @@ export const projects: Project[] = [
     contribution:
       "First and corresponding author. Co-authored with Amina Yassmine Nadane, Asmae Khaldoun and Nadia Arrousse at Al Akhawayn University.",
     results: [
+      "Presented as an oral presentation at INERG'26 — International Network of Energy Transition & Renewable Generation (IET Conference), 23–24 November 2026.",
       "Target transformation lifted Random Forest test R² from 0.14 to 0.61; the RF–XGBoost ensemble reached R² 0.73 with MAE 11.1 points on the internal test split.",
       "On 17 external studies: MAE 5.77 points and RMSE 6.49 — about half the error of a median predictor (12.4). All 17 predictions within ±15 points, 15 within ±10.",
       "Configuration screen identified three low-complexity green set-ups (C ≤ 3): F. officinalis Fe₃O₄ → Pb²⁺ (99%), P. pavonica Fe₃O₄ → Congo Red (95%), L. foveolarum → phosphate/nitrate (92%).",
@@ -71,8 +72,12 @@ export const projects: Project[] = [
       { src: fig("fig1-pipeline.png"), alt: "End-to-end ML pipeline diagram", caption: "End-to-end pipeline — all 179 records from the published literature", fit: "contain" },
       { src: fig("fig2-external-validation.png"), alt: "Measured vs predicted removal efficiency on 17 external studies", caption: "External validation on 17 studies — measured vs predicted RE%, ±15-point band", fit: "contain" },
       { src: fig("fig3-configuration-screen.png"), alt: "Configuration screen scatter plot", caption: "Configuration screen — predicted RE% vs synthesis complexity, coloured by qmax", fit: "contain" },
+      { src: "/images/certs/inerg26-certificate.jpg", alt: "INERG'26 certificate of participation", caption: "Certificate of participation — oral presentation at INERG'26", fit: "contain" },
     ],
-    documents: [{ label: "Full paper — INERG 2026 (PDF)", href: "/docs/saroukh-inerg26-ml-nanoparticles.pdf", meta: "PDF · 6 pages" }],
+    documents: [
+      { label: "Full paper — INERG'26 (PDF)", href: "/docs/saroukh-inerg26-ml-nanoparticles.pdf", meta: "PDF · 6 pages" },
+      { label: "Certificate of participation — INERG'26", href: "/docs/inerg26-certificate-of-participation.pdf", meta: "PDF" },
+    ],
     featured: true,
   },
   {
