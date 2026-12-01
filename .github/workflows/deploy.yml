@@ -24,7 +24,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+      # Retry once: the build downloads Google Fonts, which can fail transiently
+      - run: npm run build || (sleep 30 && npm run build)
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
