@@ -25,7 +25,7 @@ export function SectionHeader({
           <span className={cx("h-px w-10", light ? "bg-carbon-900/30" : "bg-ink/25")} />
           {eyebrow}
         </div>
-        <h2 className={cx("font-badge text-[1.7rem] uppercase leading-[1.08] sm:text-4xl lg:text-[2.9rem]", light ? "text-carbon-900" : "text-paper")}>
+        <h2 className={cx("font-badge text-[1.7rem] uppercase leading-[1.18] sm:text-4xl lg:text-[2.9rem]", light ? "text-carbon-900" : "text-paper")}>
           {title}
         </h2>
       </div>

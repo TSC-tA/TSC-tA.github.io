@@ -13,7 +13,7 @@ export const projectCategories: ProjectCategory[] = [
   "Engineering",
   "CAD & 3D Design",
   "Logistics & Supply Chain",
-  "Data Analysis & Optimization",
+  "Data Analysis",
   "Academic",
   "Personal",
 ];
@@ -83,7 +83,7 @@ export const projects: Project[] = [
   {
     slug: "sales-drivers-analysis",
     title: "Sales Drivers Analysis",
-    category: "Data Analysis & Optimization",
+    category: "Data Analysis",
     date: "Jun 2026",
     summary:
       "An OLS regression model identifying the drivers of annual sales across 400 Dutch men's fashion stores, evaluated with RMSE, MAE and MAPE.",
@@ -152,3 +152,18 @@ export const projects: Project[] = [
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+
+/** One page per category: /projects/category/<slug>. Text shown on the tiles and category pages. */
+export const categoryInfo: Record<ProjectCategory, { slug: string; title: string; description: string }> = {
+  Research: { slug: "research", title: "Research Projects", description: "Research questions, literature and validated results." },
+  Engineering: { slug: "engineering", title: "Engineering Projects", description: "Systems designed, built or improved." },
+  "CAD & 3D Design": { slug: "cad", title: "CAD & 3D Design Projects", description: "Parts, assemblies and technical drawings." },
+  "Logistics & Supply Chain": { slug: "logistics", title: "Logistics & Supply Chain Projects", description: "Flows, networks and operations — my thematic area." },
+  "Data Analysis": { slug: "data-analysis", title: "Data Analysis Projects", description: "Statistics and analysis that support decisions." },
+  Academic: { slug: "academic", title: "Academic Projects", description: "Course projects and assignments." },
+  Personal: { slug: "personal", title: "Personal Projects", description: "Things I built on my own time." },
+};
+
+/** Categories that currently have at least one project (empty ones are hidden automatically). */
+export const activeCategories = () => projectCategories.filter((c) => projects.some((p) => p.category === c));
+export const categoryBySlug = (slug: string) => projectCategories.find((c) => categoryInfo[c].slug === slug);

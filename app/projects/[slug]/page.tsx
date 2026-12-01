@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ExternalLink, Calendar, Clock, Wrench } from "lucide-react";
-import { projects, getProject } from "@/content/projects";
+import { projects, getProject, categoryInfo } from "@/content/projects";
 import { DocLink, MediaFrame, PlaceholderBadge } from "@/components/primitives";
 
 export const dynamicParams = false;
@@ -61,8 +61,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <header className="relative border-b border-ink/10 bg-carbon-950">
         <div className="grid-bg absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden />
         <div className="container-x relative py-12 md:py-16">
-          <Link href="/#garage" className="mb-8 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-silver hover:text-paper">
-            <ArrowLeft size={14} /> Back to the garage
+          <Link href={`/projects/category/${categoryInfo[p.category].slug}`} className="mb-8 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-silver hover:text-racing">
+            <ArrowLeft size={14} /> {categoryInfo[p.category].title}
           </Link>
           <div className="mb-4 flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-wider text-silver">
             <span className="bg-racing px-1.5 py-0.5 text-white">{code}</span>

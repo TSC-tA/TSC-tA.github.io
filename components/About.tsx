@@ -1,16 +1,13 @@
 import Image from "next/image";
 import { User, Target, GraduationCap, Sparkles, Crosshair, Truck } from "lucide-react";
 import { profile, fullName } from "@/content/profile";
-import { SectionHeader } from "./primitives";
 import { Reveal } from "./ui";
 
 export default function About() {
   const a = profile.about;
   return (
-    <section id="driver" className="relative border-t border-ink/10 py-24 md:py-32">
-      <div className="container-x">
-        <SectionHeader code="01" eyebrow="Driver profile" title={<>The person<br />behind the wheel</>} intro="Background, interests and where I am heading next." />
-
+    <div>
+      <div>
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Driver card */}
           <Reveal className="lg:col-span-4">
@@ -124,6 +121,6 @@ export default function About() {
           </ol>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

@@ -13,6 +13,7 @@ Deploy: push to GitHub and import into Vercel (zero config), or any Node host.
 ## Edit your content — no component changes needed
 | What | File |
 |---|---|
+| Pages: home tiles, /projects, /projects/category/<type>, /about, /experience, /skills, /education, /contact — new project categories get a tile automatically |  |
 | Name, intro, thematic area, degree progress (semesters), contact links, about, journey | `content/profile.ts` |
 | Projects (cards + auto-generated `/projects/<slug>` pages) | `content/projects.ts` |
 | Internships, volunteering, associations, competitions… | `content/experience.ts` |

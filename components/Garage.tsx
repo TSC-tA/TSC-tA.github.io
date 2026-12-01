@@ -8,9 +8,9 @@ import type { Project } from "@/content/types";
 import { cx } from "@/lib/site";
 import { MediaFrame, PlaceholderBadge } from "./primitives";
 
-const codeFor = (p: Project) => `PRJ-${String(projects.indexOf(p) + 1).padStart(3, "0")}`;
+const codeFor = (p: Project) => `PRJ-${String(projects.findIndex((x) => x.slug === p.slug) + 1).padStart(3, "0")}`;
 
-function ProjectCard({ p }: { p: Project }) {
+export function ProjectCard({ p }: { p: Project }) {
   return (
     <article className="group relative flex flex-col border border-ink/10 bg-carbon-850 transition duration-300 hover:-translate-y-1 hover:border-ink/30">
       <header className="flex items-center justify-between border-b border-ink/10 px-4 py-2.5 font-mono text-[10px] uppercase tracking-wider text-silver">
@@ -75,8 +75,8 @@ function ProjectCard({ p }: { p: Project }) {
   );
 }
 
-export default function Garage() {
-  const [cat, setCat] = useState<string>("All");
+export default function Garage({ initialCategory = "All" }: { initialCategory?: string }) {
+  const [cat, setCat] = useState<string>(initialCategory);
   const [q, setQ] = useState("");
 
   const counts = useMemo(() => {

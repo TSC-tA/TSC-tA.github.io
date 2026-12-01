@@ -28,7 +28,7 @@ export type ProjectCategory =
   | "Engineering"
   | "CAD & 3D Design"
   | "Logistics & Supply Chain"
-  | "Data Analysis & Optimization"
+  | "Data Analysis"
   | "Academic"
   | "Personal";
 
