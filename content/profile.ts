@@ -44,10 +44,10 @@ export const profile = {
 
   about: {
     introduction: [
-      "I'm an Engineering and Management Science student at Al Akhawayn University in Ifrane (GPA 3.71/4.00), with hands-on experience in research, accounting and teaching.",
+      "I'm an Engineering and Management Science student at Al Akhawayn University in Ifrane, with hands-on experience in research, accounting and teaching.",
       "I've completed four semesters and I'm now in my fifth. My work sits between engineering and management: as first author of a research paper presented orally at the INERG'26 conference (November 2026), I helped build a literature-based framework to prioritise nanoparticles for wastewater treatment, and I'm currently a Teaching Assistant for Physics 1 and 2. An Erasmus+ exchange in Rotterdam and an accounting internship complete the picture.",
     ],
-    academic: "B.Sc. in Engineering and Management Science · Al Akhawayn University, Ifrane · Sept 2024 – 2028 (expected) · GPA 3.71/4.00",
+    academic: "B.Sc. in Engineering and Management Science · Al Akhawayn University, Ifrane · Sept 2024 – 2028 (expected)",
     interests: ["Motorsport & Formula 1", "Logistics & supply chains", "Research", "International experience"],
     objectives:
       "Seeking internships and research opportunities in engineering, logistics and supply chain — roles where I can help improve how operations are planned and run.",
@@ -56,14 +56,13 @@ export const profile = {
       { label: "Base", value: "Marrakech · Ifrane" },
       { label: "Discipline", value: "Engineering & Management Science" },
       { label: "Languages", value: "AR · FR · EN" },
-      { label: "Semester", value: "5 of 8 · GPA 3.71" },
+      { label: "Semester", value: "5 of 8" },
     ],
   },
 
   /** Journey, oldest first — rendered like a racing career ladder. */
   journey: [
-    { year: "2023", stage: "Karting", title: "Baccalauréat — Mention Très Bien", text: "Physical Sciences at Lamrani School, Marrakech." },
-    { year: "2023–24", stage: "Junior formula", title: "Accounting internship", text: "Six months at Fiduciaire Al Manar, Marrakech — first professional experience." },
+    { year: "2023–24", stage: "Karting", title: "Accounting internship", text: "Six months at Fiduciaire Al Manar, Marrakech — first professional experience." },
     { year: "2024", stage: "F3", title: "Al Akhawayn University", text: "Started the B.Sc. in Engineering and Management Science; joined the Hand in Hand Club. Four semesters completed, now in the fifth." },
     { year: "2026", stage: "F2", title: "Research, Erasmus+ & teaching", text: "First-author paper presented orally at INERG'26, Erasmus+ exchange in Rotterdam, Teaching Assistant for Physics 1 & 2." },
     { year: "Next", stage: "Formula 1", title: "Engineering · Logistics · Supply chain", text: "Internships and research in logistics and supply chain — my thematic area." },

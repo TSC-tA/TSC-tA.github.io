@@ -27,7 +27,7 @@ export default function CareerRecord() {
   return (
     <div>
       {/* Degrees */}
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className={`grid gap-5 ${degrees.length > 1 ? "md:grid-cols-2" : ""}`}>
         {degrees.map((d, i) => (
           <article key={d.id} className="relative border border-ink/10 bg-carbon-850 p-6 shadow-[0_8px_24px_-14px_rgba(43,33,28,.25)]">
             <div className="mb-4 flex items-center justify-between">

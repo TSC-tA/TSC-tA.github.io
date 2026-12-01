@@ -108,7 +108,7 @@ export default function About() {
             <h3 className="font-display text-2xl font-bold uppercase tracking-wide">The journey</h3>
             <span className="label hidden sm:block">Junior categories → Formula 1</span>
           </Reveal>
-          <ol className="relative grid gap-8 md:grid-cols-5 md:gap-4">
+          <ol className={`relative grid gap-8 md:gap-4 ${profile.journey.length === 4 ? "md:grid-cols-4" : "md:grid-cols-5"}`}>
             <div className="absolute left-[7px] top-2 h-full w-px bg-ink/15 md:left-0 md:top-[7px] md:h-px md:w-full" aria-hidden />
             {profile.journey.map((j, i) => {
               const last = i === profile.journey.length - 1;

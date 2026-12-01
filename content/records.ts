@@ -13,17 +13,9 @@ export const records: RecordEntry[] = [
     issuer: "Al Akhawayn University",
     date: "Sept 2024 – 2028 (expected)",
     location: "Ifrane, Morocco",
-    details: ["GPA: 3.71 / 4.00"],
+    details: ["4 semesters completed · currently in semester 5 of 8"],
   },
-  {
-    id: "bac",
-    kind: "Degree",
-    title: "Baccalauréat in Physical Sciences",
-    issuer: "Lamrani School",
-    date: "2023",
-    location: "Marrakech, Morocco",
-    details: ["Mention Très Bien"],
-  },
+
   {
     id: "inerg26-presentation",
     kind: "Conference",
