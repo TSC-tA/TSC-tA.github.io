@@ -1,14 +1,11 @@
-import Link from "next/link";
-
 export default function NotFound() {
   return (
-    <section className="grid min-h-[80vh] place-items-center pt-16">
-      <div className="container-x text-center">
-        <p className="label mb-4">Error 404 · Off track</p>
-        <h1 className="font-badge text-4xl uppercase sm:text-6xl">Into the gravel</h1>
-        <p className="mx-auto mt-4 max-w-md text-silver-300">This page doesn&apos;t exist. Let&apos;s get you back on the racing line.</p>
-        <Link href="/" className="btn-primary mt-8">Return to the grid</Link>
+    <main className="grid min-h-screen place-items-center p-6 text-center">
+      <div className="card p-10">
+        <h1 className="font-pixel text-6xl font-bold">404</h1>
+        <p className="mt-3 text-sm">This page doesn&apos;t exist.</p>
+        <a href="/" className="btn mt-6">Back home</a>
       </div>
-    </section>
+    </main>
   );
 }

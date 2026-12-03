@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { profile } from "@/content/profile";
+import { profile } from "@/content/site";
 
 export const dynamic = "force-static";
 
