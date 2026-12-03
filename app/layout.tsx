@@ -23,7 +23,14 @@ export const viewport: Viewport = { themeColor: "#f9a14a" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${pixel.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.addEventListener('click',function(e){document.querySelectorAll('details[open]').forEach(function(d){if(!d.contains(e.target)||e.target.closest('nav a'))d.open=false})})`,
+          }}
+        />
+      </body>
     </html>
   );
 }
