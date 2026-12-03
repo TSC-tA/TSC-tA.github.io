@@ -180,19 +180,11 @@ export default function Home() {
           </a>
 
           <Title id="certificates" count={certifications.length}>Certificates</Title>
-          <ul className="card divide-y-[3px] divide-ink">
+          <div className="grid gap-5 sm:grid-cols-2">
             {certifications.map((c) => (
-              <li key={c.title} className="flex items-center justify-between gap-3 p-4">
-                <div>
-                  <p className="text-sm font-bold">{c.title}</p>
-                  <p className="text-[11px] uppercase opacity-70">{c.meta}</p>
-                </div>
-                {c.links?.map((l) => (
-                  <a key={l.href} href={l.href} {...ext(l.href)} className="btn shrink-0">{l.label} ↗</a>
-                ))}
-              </li>
+              <Card key={c.title} item={c} compact />
             ))}
-          </ul>
+          </div>
 
           <Title id="experience" count={experience.length}>Experience</Title>
           <div className="grid gap-5 sm:grid-cols-2">

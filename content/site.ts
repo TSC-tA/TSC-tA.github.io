@@ -77,12 +77,31 @@ export const dataLab: Item[] = [
 ];
 
 export const certifications: Item[] = [
-  { title: "Investment Banking Job Simulation", meta: "J.P. Morgan · Forage · 2026" },
-  { title: "Project Management Fundamentals", meta: "IBM SkillsBuild · 2026" },
-  { title: "Introduction to Regression Analysis", meta: "ZTM Academy · 2026" },
+  {
+    title: "Investment Banking Job Simulation",
+    meta: "J.P. Morgan · Forage · Aug 2026",
+    image: "/images/certs/jpmorgan-forage.jpg",
+    links: [{ label: "View", href: "/images/certs/jpmorgan-forage.jpg" }],
+  },
+  {
+    title: "Project Management Fundamentals",
+    meta: "IBM SkillsBuild · Jun 2026",
+    image: "/images/certs/ibm-project-management.jpg",
+    links: [
+      { label: "View", href: "/images/certs/ibm-project-management.jpg" },
+      { label: "Verify", href: "https://www.credly.com/go/QTjCSg4M" },
+    ],
+  },
+  {
+    title: "Introduction to Regression Analysis",
+    meta: "ZTM Academy · Jun 2026",
+    image: "/images/certs/ztm-regression.jpg",
+    links: [{ label: "View", href: "/images/certs/ztm-regression.jpg" }],
+  },
   {
     title: "Oral Presenter — INERG'26",
-    meta: "IET Conference · 2026",
+    meta: "IET Conference · Nov 2026",
+    image: "/images/certs/inerg26-certificate.jpg",
     links: [{ label: "View", href: "/docs/inerg26-certificate-of-participation.pdf" }],
   },
 ];
