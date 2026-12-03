@@ -29,6 +29,13 @@ export type Item = {
 
 export const projects: Item[] = [
   {
+    title: "StepFoot",
+    meta: "Engineering design · Team of 7 · Fall 2026",
+    text: "A floor tile that turns footsteps into electricity. We built it with 6 piezo discs and an Arduino readout, then compared series vs. parallel wiring.",
+    tags: ["Arduino", "Piezo", "Project management"],
+    image: "/images/projects/stepfoot/mockup.jpg",
+  },
+  {
     title: "Expense Tracker",
     meta: "Web app · 2026",
     text: "Monthly budget app for AUI students, with charts and history.",
