@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Pixelify_Sans, Space_Mono } from "next/font/google";
+import { Figtree, Gabarito } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/content/site";
 
-const pixel = Pixelify_Sans({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-pixel", display: "swap" });
-const mono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-mono", display: "swap" });
+const title = Gabarito({ subsets: ["latin"], variable: "--font-title", display: "swap" });
+const body = Figtree({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
-const description = `${profile.name} — ${profile.role}. Projects, research, data analysis and experience. Looking for internships in logistics.`;
+const description = `${profile.name}: ${profile.intro}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -18,19 +18,12 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#f9a14a" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${pixel.variable} ${mono.variable}`}>
-      <body>
-        {children}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `document.addEventListener('click',function(e){document.querySelectorAll('details[open]').forEach(function(d){if(!d.contains(e.target)||e.target.closest('nav a'))d.open=false})})`,
-          }}
-        />
-      </body>
+    <html lang="en" className={`${title.variable} ${body.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

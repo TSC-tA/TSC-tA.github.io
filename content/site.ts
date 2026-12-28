@@ -3,125 +3,156 @@
  * the page updates itself. Images go in /public/images, PDFs in /public/docs.
  */
 
+export type Link = { label: string; href: string };
+
 export const profile = {
   name: "Chaima Saroukh",
-  role: "Engineering & Management student",
+  intro:
+    "Engineering and Management Science student at Al Akhawayn University, looking for an internship in logistics and supply chain.",
+  about: "I like learning new things, working with data and watching Formula 1.",
   email: "saroukhchaima4@gmail.com",
-  location: "Ifrane · Marrakech, Morocco",
+  location: "Ifrane and Marrakech, Morocco",
+  languages: "Arabic (native), French (B2), English (B2)",
   linkedin: "https://linkedin.com/in/chaima-saroukh-1b08a6425",
   github: "https://github.com/TSC-tA",
   cv: "/cv/cv.pdf",
-  avatar: "/images/chaima.jpg",
-  photo: "/images/chaima-halftone.jpg",
+  photo: "/images/chaima.jpg",
   siteUrl: "https://tsc-ta.github.io",
-  available: "Open to internships",
-  interests: ["Logistics", "Supply chain", "Formula 1", "Data analysis", "Research"],
 };
 
-export type Item = {
-  title: string;
-  meta: string;
-  text?: string;
-  tags?: string[];
-  image?: string;
-  links?: { label: string; href: string }[];
-};
-
-export const projects: Item[] = [
-  {
-    title: "StepFoot",
-    meta: "Engineering design · Fall 2026",
-    text: "A floor tile that turns footsteps into electricity. I built the mockup myself: 6 piezo discs, a rectifier circuit and an Arduino readout, then compared series vs. parallel wiring.",
-    tags: ["Arduino", "Piezo", "Project management"],
-    image: "/images/projects/stepfoot/mockup.jpg",
-  },
-  {
-    title: "Expense Tracker",
-    meta: "Web app · 2026",
-    text: "Monthly budget app for AUI students, with charts and history.",
-    tags: ["JavaScript", "Chart.js"],
-    image: "/images/projects/expense/expense-tracker.jpg",
-    links: [{ label: "Code", href: "https://github.com/TSC-tA/Expense_Tracker" }],
-  },
-  {
-    title: "Healthcare Benchmark",
-    meta: "Erasmus+ · Rotterdam · 2026",
-    text: "Compared the Dutch and Moroccan healthcare systems in an international team.",
-    tags: ["Benchmarking", "Teamwork"],
-  },
-];
-
-export const papers: Item[] = [
-  {
-    title: "ML Framework for Selecting Biosynthesized Nanoparticles in Wastewater Treatment",
-    meta: "INERG'26 · First author · Oral presentation",
-    text: "179 studies, one ensemble model, validated on 17 external studies.",
-    tags: ["Python", "XGBoost", "Streamlit"],
-    image: "/images/projects/nanoparticle-ml/fig3-configuration-screen.png",
-    links: [
-      { label: "Paper", href: "/docs/saroukh-inerg26-ml-nanoparticles.pdf" },
-      { label: "Certificate", href: "/docs/inerg26-certificate-of-participation.pdf" },
+/** The one piece of work shown first and largest. */
+export const research = {
+  title: "Predicting which nanoparticles clean wastewater best",
+  meta: "First author, oral presentation at INERG'26, November 2026",
+  text: "Choosing a nanoparticle for a pollutant takes months of lab trials. I trained a Random Forest and XGBoost ensemble on published experiments to narrow the search, then tested it on 17 studies it had never seen.",
+  chart: {
+    title: "Average error on the 17 new studies, in percentage points (lower is better)",
+    bars: [
+      { label: "Our model", value: 5.77 },
+      { label: "Always guessing the median", value: 12.4 },
     ],
   },
-];
+  note: "Built from 179 published experimental records. Valid for removal efficiencies above 70%.",
+  tools: "Python, XGBoost, Streamlit",
+  image: "/images/projects/nanoparticle-ml/fig2-external-validation.png",
+  imageAlt: "Scatter plot of predicted against actual removal efficiency for 17 external studies, all within 15% of the line",
+  links: [
+    { label: "Read the paper", href: "/docs/saroukh-inerg26-ml-nanoparticles.pdf" },
+    { label: "Certificate", href: "/docs/inerg26-certificate-of-participation.pdf" },
+  ] as Link[],
+};
 
-/** "Data Lab" — data analysis work published on GitHub. */
-export const dataLab: Item[] = [
+export type Project = {
+  title: string;
+  meta: string;
+  text: string;
+  tools: string;
+  image: string;
+  imageAlt: string;
+  links?: Link[];
+};
+
+/** The first project is shown large; the others sit in a row below it. */
+export const projects: Project[] = [
   {
-    title: "Sales Drivers",
-    meta: "Regression · 400 stores",
-    tags: ["Python", "statsmodels"],
+    title: "StepFoot, a floor tile that makes electricity",
+    meta: "Engineering design, fall 2026",
+    text: "Footsteps press on piezo discs, and the discs produce a current. I built the mockup myself with 6 discs, a rectifier circuit and an Arduino readout, then compared series and parallel wiring.",
+    tools: "Arduino, piezo sensors, project management",
+    image: "/images/projects/stepfoot/mockup.jpg",
+    imageAlt: "StepFoot mockup: six brass piezo discs wired to an Arduino, a breadboard and a small display",
+  },
+  {
+    title: "What drives sales in 400 stores",
+    meta: "Regression analysis",
+    text: "Of all the factors I tested, only hours worked per worker significantly predicted a store's annual sales.",
+    tools: "Python, statsmodels",
     image: "/images/projects/sales/correlation-heatmap.png",
-    links: [{ label: "GitHub", href: "https://github.com/TSC-tA/sales-drivers-analysis" }],
+    imageAlt: "Correlation heatmap of store sales variables",
+    links: [{ label: "Code on GitHub", href: "https://github.com/TSC-tA/sales-drivers-analysis" }],
   },
   {
-    title: "Internship Survey Stats",
-    meta: "Statistics · 266 students",
-    tags: ["Python", "pandas"],
+    title: "How 266 students rate their internships",
+    meta: "Survey statistics",
+    text: "The median score was 4.07 out of 5, with 16 unusually low scores that stand apart from the rest.",
+    tools: "Python, pandas",
     image: "/images/projects/internship/score-histogram.png",
-    links: [{ label: "GitHub", href: "https://github.com/TSC-tA/internship-experience-statistics" }],
+    imageAlt: "Histogram of internship experience scores, peaking around 4 out of 5",
+    links: [{ label: "Code on GitHub", href: "https://github.com/TSC-tA/internship-experience-statistics" }],
+  },
+  {
+    title: "Expense tracker for AUI students",
+    meta: "Web app, 2026",
+    text: "A monthly budget app with a spending chart and a history of past months, saved in the browser.",
+    tools: "JavaScript, Chart.js",
+    image: "/images/projects/expense/expense-tracker.jpg",
+    imageAlt: "Expense tracker screen with a form and a doughnut chart",
+    links: [{ label: "Code on GitHub", href: "https://github.com/TSC-tA/Expense_Tracker" }],
   },
 ];
 
-export const certifications: Item[] = [
+export const experience = [
+  {
+    when: "Sept 2026 to now",
+    title: "Teaching Assistant, Physics 1 and 2",
+    place: "Al Akhawayn University, Ifrane (part-time)",
+    text: "I help students understand the course, grade their work and give feedback.",
+  },
+  {
+    when: "May to June 2026",
+    title: "Erasmus+ exchange, healthcare benchmark",
+    place: "Rotterdam University of Applied Sciences, Netherlands",
+    text: "In an international team, I compared the Dutch and Moroccan healthcare systems and looked for practices Morocco could use.",
+  },
+  {
+    when: "2023 to 2024, 6 months",
+    title: "Accounting Intern",
+    place: "Fiduciaire Al Manar, Marrakech",
+    text: "I recorded entries in Topaze and analysed client files.",
+  },
+];
+
+export const education = [
+  {
+    title: "B.Sc. in Engineering and Management Science",
+    text: "Al Akhawayn University, 2024 to 2028 (expected). GPA 3.71 out of 4.",
+  },
+  {
+    title: "Baccalauréat in Physical Sciences",
+    text: "Lamrani School, Marrakech, 2023. Mention Très Bien.",
+  },
+];
+
+export const skills = [
+  { title: "Data", text: "Python (pandas, scikit-learn, statsmodels), Excel, regression" },
+  { title: "Web", text: "HTML, CSS, JavaScript" },
+  { title: "Accounting", text: "Topaze, bookkeeping" },
+];
+
+export const certificates = [
   {
     title: "Investment Banking Job Simulation",
-    meta: "J.P. Morgan · Forage · Aug 2026",
+    meta: "J.P. Morgan on Forage, Aug 2026",
     image: "/images/certs/jpmorgan-forage.jpg",
-    links: [{ label: "View", href: "/images/certs/jpmorgan-forage.jpg" }],
+    href: "/images/certs/jpmorgan-forage.jpg",
   },
   {
     title: "Project Management Fundamentals",
-    meta: "IBM SkillsBuild · Jun 2026",
+    meta: "IBM SkillsBuild, Jun 2026",
     image: "/images/certs/ibm-project-management.jpg",
-    links: [
-      { label: "View", href: "/images/certs/ibm-project-management.jpg" },
-      { label: "Verify", href: "https://www.credly.com/go/QTjCSg4M" },
-    ],
+    href: "/images/certs/ibm-project-management.jpg",
+    verify: "https://www.credly.com/go/QTjCSg4M",
   },
   {
     title: "Introduction to Regression Analysis",
-    meta: "ZTM Academy · Jun 2026",
+    meta: "ZTM Academy, Jun 2026",
     image: "/images/certs/ztm-regression.jpg",
-    links: [{ label: "View", href: "/images/certs/ztm-regression.jpg" }],
+    href: "/images/certs/ztm-regression.jpg",
   },
   {
-    title: "Oral Presenter — INERG'26",
-    meta: "IET Conference · Nov 2026",
+    title: "Oral presenter, INERG'26",
+    meta: "IET conference, Nov 2026",
     image: "/images/certs/inerg26-certificate.jpg",
-    links: [{ label: "View", href: "/docs/inerg26-certificate-of-participation.pdf" }],
-  },
-];
-
-export const experience: Item[] = [
-  {
-    title: "Teaching Assistant",
-    meta: "Al Akhawayn University · Part-time · 2026 – now",
-    text: "Physics 1 & 2 — helping students and grading.",
-  },
-  {
-    title: "Accounting Intern",
-    meta: "Fiduciaire Al Manar · Marrakech · 6 months",
-    text: "Bookkeeping in Topaze and client file analysis.",
+    href: "/docs/inerg26-certificate-of-participation.pdf",
   },
 ];
